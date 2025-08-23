@@ -70,45 +70,46 @@ std::forward_list<Vector2<S32>> maze_generate(const Vector2<S32> &size) {
 
 void maze_print(const std::forward_list<Vector2<S32>> &maze,
                 const Vector2<S32> &size) {
-  char walls_rendered[(size.y << 1) + 3][(size.x << 1) + 3]{};
+  wchar_t walls_rendered[(size.y << 1) + 3][(size.x << 1) + 3];
   for (auto i = 0; i < ((size.y << 1) + 3); i++) {
     for (auto j = 0; j < ((size.x << 1) + 3); j++) {
-        walls_rendered[i][j] = ' ';
+        walls_rendered[i][j] = L' ';
     }
   }
 
   for (const auto wall : maze) {
-    walls_rendered[wall.y + 2][wall.x + 2] = '#';
+    walls_rendered[wall.y + 2][wall.x + 2] = L'█';
   }
 
   for (auto i = 0; i < (size.y << 1) + 3; i++) {
-    walls_rendered[i][0] = '#';
-    walls_rendered[i][(size.x << 1) + 2] = '#';
+    walls_rendered[i][0] = L'█';
+    walls_rendered[i][(size.x << 1) + 2] = L'█';
   }
   for (auto i = 0; i < (size.x << 1) + 3; i++) {
-    walls_rendered[0][i] = '#';
-    walls_rendered[(size.y << 1) + 2][i] = '#';
+    walls_rendered[0][i] = L'█';
+    walls_rendered[(size.y << 1) + 2][i] = L'█';
   }
 
   for (auto i = 0; i < ((size.y << 1) + 3); i++) {
     for (auto j = 0; j < ((size.x << 1) + 3); j++) {
-      std::printf("%c", walls_rendered[i][j]);
+      std::printf("%lc", walls_rendered[i][j]);
     }
     std::printf("\n");
   }
 }
 
 int main(int argc, char const *argv[]) {
-  auto ret = EXIT_FAILURE;
   try {
     auto size = Vector2<S32>{.x = 16, .y = 8};
     auto maze = maze_generate(size);
+
+    std::setlocale(LC_ALL, "");
     maze_print(maze, size);
 
-    ret = EXIT_SUCCESS;
+    return EXIT_SUCCESS;
   } catch (const std::exception &e) {
     std::cerr << e.what() << '\n';
+    
+    return EXIT_FAILURE;
   }
-
-  return ret;
 }
